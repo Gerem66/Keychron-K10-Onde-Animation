@@ -2,8 +2,13 @@
 
 Deux animations RGB pour le K10 Pro **ANSI RGB**, réglables dans VIA :
 
-- **Onde** : chaque appui lance une onde de choc depuis la touche.
-- **Onde heatmap** : la même, mais la couleur tire vers une 2e là où vous tapez le plus.
+**Onde** : chaque appui lance une onde de choc depuis la touche.
+
+![Rendu 3D du K10 Pro : des ondes bleues partent des touches pressées](images/onde.webp)
+
+**Onde heatmap** : la même, mais la couleur tire vers une 2e là où vous tapez le plus.
+
+![Rendu 3D du K10 Pro : la zone WASD passe du bleu au rouge à force de frappe](images/onde-heatmap.webp)
 
 ## Installer
 
