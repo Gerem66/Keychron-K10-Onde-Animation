@@ -2,7 +2,7 @@
 
 #include "settings.h"
 
-#define SETTINGS_MAGIC 0xA8
+#define SETTINGS_MAGIC 0xA9
 _Static_assert(sizeof(ripple_settings_t) == EECONFIG_USER_DATA_SIZE, "EECONFIG_USER_DATA_SIZE à ajuster dans config.h");
 
 static const ripple_settings_t defaults = {
@@ -12,6 +12,7 @@ static const ripple_settings_t defaults = {
     .heat_color   = {.hue = 0, .sat = 255}, // rouge
     .heat_memory  = 77,                     // 1 s
     .trough       = 128,
+    .heat_spread  = 0, // surtout les touches pressées
 };
 
 ripple_settings_t ripple_settings;

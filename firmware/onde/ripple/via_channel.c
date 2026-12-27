@@ -20,15 +20,16 @@ typedef struct {
 
 // Réglages par numéro VIA, les mêmes que dans via/k10_pro_onde.json et k10/clavier.py.
 static const field_t fields[] = {
-    [1] = FIELD(amplitude),
-    [2] = FIELD(invert),
-    [3] = FIELD(hold),
-    [4] = FIELD(fade),
-    [5] = FIELD(heat_color),
-    [6] = FIELD(heat_presses),
-    [7] = FIELD(heat_memory),
+    [1]  = FIELD(amplitude),
+    [2]  = FIELD(invert),
+    [3]  = FIELD(hold),
+    [4]  = FIELD(fade),
+    [5]  = FIELD(heat_color),
+    [6]  = FIELD(heat_presses),
+    [7]  = FIELD(heat_memory),
     // 8 a servi à un réglage retiré
-    [9] = FIELD(trough),
+    [9]  = FIELD(trough),
+    [10] = FIELD(heat_spread),
 };
 
 // Message VIA : commande, canal, numéro du réglage, valeur. La réponse le modifie.

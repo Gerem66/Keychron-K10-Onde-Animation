@@ -21,6 +21,7 @@ REGLAGES_ONDE = {
     "appuis_couleur_2": (6, 1),
     "retour_couleur_1": (7, 1),
     "creux": (9, 1),
+    "diffusion": (10, 1),
 }
 
 

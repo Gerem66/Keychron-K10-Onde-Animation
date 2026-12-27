@@ -25,7 +25,8 @@ typedef struct {
     uint8_t   heat_presses;
     hue_sat_t heat_color;
     uint8_t   heat_memory;
-    uint8_t   trough; // largeur du creux devant l'onde, 0 = aucun
+    uint8_t   trough;      // largeur du creux devant l'onde, 0 = aucun
+    uint8_t   heat_spread; // diffusion de la chaleur, 255 = la même dans toute la zone
 } ripple_settings_t;
 
 extern ripple_settings_t ripple_settings;

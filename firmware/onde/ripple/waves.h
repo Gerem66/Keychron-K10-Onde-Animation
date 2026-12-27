@@ -21,5 +21,6 @@ void waves_begin_frame(void);
 uint8_t waves_light(uint8_t led, bool *at_rest);
 
 // Ce que les fronts ont déposé sur une LED depuis l'image précédente : `amount` pour
-// chaque onde passée en entier, moins en bordure de portée.
-uint32_t waves_deposit(uint8_t led, uint16_t amount);
+// chaque onde passée en entier, moins en bordure de portée. `focus` : baisse avec la
+// distance à la touche pressée, 0 = aucune.
+uint32_t waves_deposit(uint8_t led, uint16_t amount, uint8_t focus);

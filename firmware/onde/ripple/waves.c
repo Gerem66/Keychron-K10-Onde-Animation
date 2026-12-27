@@ -188,7 +188,7 @@ uint8_t waves_light(uint8_t led, bool *at_rest) {
 }
 
 // Le dépôt suit la montée du front : chaleur et lumière arrivent ensemble.
-uint32_t waves_deposit(uint8_t led, uint16_t amount) {
+uint32_t waves_deposit(uint8_t led, uint16_t amount, uint8_t focus) {
     uint32_t total = 0;
     for (uint8_t w = 0; w < wave_count; w++) {
         const wave_t *wave = &waves[w];
@@ -196,7 +196,7 @@ uint32_t waves_deposit(uint8_t led, uint16_t amount) {
         if (dist >= radius || dist >= wave->reach) continue;
 
         uint8_t climb = rise(wave->reach, dist) - rise(wave->reach_before, dist);
-        if (climb) total += (uint32_t)climb * (amount / FRONT_WIDTH) * falloff(dist) / 255;
+        if (climb) total += (uint32_t)climb * (amount / FRONT_WIDTH) * falloff(dist) / (255 + dist * focus);
     }
     return total;
 }

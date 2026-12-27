@@ -47,6 +47,7 @@ Dans Chrome, sur https://usevia.app :
 | Creux devant l'onde | Anneau éteint qui détache l'onde quand on tape vite |
 | Couleur 2 | Heatmap : couleur des zones très utilisées |
 | Appuis avant couleur 2 | Heatmap : de 2 à 30 |
+| Diffusion de la couleur 2 | Heatmap : au minimum, surtout les touches vraiment pressées ; au maximum, toute la zone de l'onde |
 | Temps avant retour à la couleur 1 | Heatmap : de 0,1 à 10 s |
 
 Après une mise à jour de l'Onde, rechargez le fichier (étape 2).

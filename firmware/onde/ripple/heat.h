@@ -1,7 +1,8 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 //
 // L'Onde heatmap garde une chaleur par LED : chaque onde qui passe en dépose un peu,
-// ce qui tire sa couleur vers la 2e. Une LED restée au repos l'oublie.
+// ce qui tire sa couleur vers la 2e. Selon la diffusion, ce dépôt se concentre sur la
+// touche pressée ou couvre toute la zone. Une LED restée au repos l'oublie.
 #pragma once
 
 #include "quantum.h"
