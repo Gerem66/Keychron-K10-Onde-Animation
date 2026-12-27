@@ -26,10 +26,10 @@ static const field_t fields[] = {
     [4]  = FIELD(fade),
     [5]  = FIELD(heat_color),
     [6]  = FIELD(heat_presses),
-    [7]  = FIELD(heat_memory),
-    // 8 a servi à un réglage retiré
+    // 7 a servi au temps avant retour quand il s'arrêtait à 10 s, 8 à un réglage retiré
     [9]  = FIELD(trough),
     [10] = FIELD(heat_spread),
+    [11] = FIELD(heat_memory),
 };
 
 // Message VIA : commande, canal, numéro du réglage, valeur. La réponse le modifie.

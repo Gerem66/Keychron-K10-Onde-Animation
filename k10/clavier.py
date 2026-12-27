@@ -19,9 +19,9 @@ REGLAGES_ONDE = {
     "delai": (4, 1),
     "couleur_2": (5, 2),
     "appuis_couleur_2": (6, 1),
-    "retour_couleur_1": (7, 1),
     "creux": (9, 1),
     "diffusion": (10, 1),
+    "memoire_couleur_2": (11, 1),
 }
 
 

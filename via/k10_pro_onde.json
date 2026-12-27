@@ -13,7 +13,7 @@
           "label": "Backlight",
           "content": [
             {
-              "label": "Brightness",
+              "label": "Brightness (0 \u2013 100 %)",
               "type": "range",
               "options": [
                 0,
@@ -138,7 +138,7 @@
             },
             {
               "showIf": "{id_qmk_rgb_matrix_effect} > 1",
-              "label": "Effect Speed",
+              "label": "Effect Speed (0 \u2013 100 %)",
               "type": "range",
               "options": [
                 0,
@@ -152,7 +152,7 @@
             },
             {
               "showIf": "{id_qmk_rgb_matrix_effect} == 32 || {id_qmk_rgb_matrix_effect} == 33",
-              "label": "Amplitude",
+              "label": "Amplitude (touches voisines \u2013 tout le clavier)",
               "type": "range",
               "options": [
                 0,
@@ -186,7 +186,7 @@
             },
             {
               "showIf": "{id_qmk_rgb_matrix_effect} == 32 || {id_qmk_rgb_matrix_effect} == 33",
-              "label": "Dur\u00e9e du fondu",
+              "label": "Dur\u00e9e du fondu (+0 s \u2013 +5 s)",
               "type": "range",
               "options": [
                 0,
@@ -200,7 +200,7 @@
             },
             {
               "showIf": "{id_qmk_rgb_matrix_effect} == 32 || {id_qmk_rgb_matrix_effect} == 33",
-              "label": "Creux devant l'onde",
+              "label": "Creux devant l'onde (0 \u2013 8 touches)",
               "type": "range",
               "options": [
                 0,
@@ -234,7 +234,7 @@
             },
             {
               "showIf": "{id_qmk_rgb_matrix_effect} == 33",
-              "label": "Appuis avant couleur 2",
+              "label": "Appuis avant couleur 2 (2 \u2013 30)",
               "type": "range",
               "options": [
                 2,
@@ -248,7 +248,7 @@
             },
             {
               "showIf": "{id_qmk_rgb_matrix_effect} == 33",
-              "label": "Diffusion de la couleur 2",
+              "label": "Diffusion de la couleur 2 (touche press\u00e9e \u2013 toute l'onde)",
               "type": "range",
               "options": [
                 0,
@@ -262,7 +262,7 @@
             },
             {
               "showIf": "{id_qmk_rgb_matrix_effect} == 33",
-              "label": "Temps avant retour \u00e0 la couleur 1",
+              "label": "Temps avant retour \u00e0 la couleur 1 (0,1 s \u2013 10 min)",
               "type": "range",
               "options": [
                 0,
@@ -271,7 +271,7 @@
               "content": [
                 "id_ripple_heat_memory",
                 0,
-                7
+                11
               ]
             }
           ]

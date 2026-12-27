@@ -16,6 +16,6 @@ static inline uint8_t blend(uint8_t from, uint8_t to, uint8_t amount) {
 
 // Position d'un curseur VIA vers la grandeur réglée. Courbe quadratique : les curseurs
 // restent précis sur les petites valeurs.
-static inline uint16_t slider(uint8_t value, uint16_t min, uint16_t max) {
-    return min + (uint32_t)value * value * (max - min) / (255 * 255);
+static inline uint32_t slider(uint8_t value, uint32_t min, uint32_t max) {
+    return min + (uint64_t)(value * value) * (max - min) / (255 * 255);
 }
