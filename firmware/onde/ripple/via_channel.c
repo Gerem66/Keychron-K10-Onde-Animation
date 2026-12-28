@@ -56,14 +56,20 @@ static void settings_command(uint8_t *data) {
     }
 }
 
+static uint8_t mode_from_via(uint8_t effect) {
+    if (ripple_is_effect(effect - VIA_EFFECT_SHIFT)) return effect - VIA_EFFECT_SHIFT;
+#ifdef ONDE_MINIMAL
+    if (effect) return RGB_MATRIX_CUSTOM_RIPPLE; // les autres effets n'existent pas, 0 = éteint
+#endif
+    return effect;
+}
+
 // Éclairage de QMK, en décalant le numéro de nos effets à l'aller et au retour.
 static void lighting_command(uint8_t *data, uint8_t length) {
     bool     is_effect = data[0] != id_custom_save && data[2] == id_qmk_rgb_matrix_effect;
     uint8_t *effect    = &data[3];
 
-    if (is_effect && data[0] == id_custom_set_value && ripple_is_effect(*effect - VIA_EFFECT_SHIFT)) {
-        *effect -= VIA_EFFECT_SHIFT;
-    }
+    if (is_effect && data[0] == id_custom_set_value) *effect = mode_from_via(*effect);
     via_qmk_rgb_matrix_command(data, length);
     if (is_effect && ripple_is_effect(*effect)) *effect += VIA_EFFECT_SHIFT;
 }

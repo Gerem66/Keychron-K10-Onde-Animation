@@ -2,6 +2,7 @@
 """Animations « Onde » et « Onde heatmap » pour le Keychron K10 Pro (ANSI RGB).
 
   ./onde.py installer   sauvegarde le clavier, installe l'Onde, remet vos touches
+                        (--minimal : sans les animations de Keychron)
   ./onde.py revenir     remet le firmware et les réglages d'avant
   ./onde.py restaurer   remet vos touches si une installation s'est interrompue
   ./onde.py etat        affiche ce qui tourne sur le clavier
@@ -13,8 +14,8 @@ import sys
 import time
 
 from k10.clavier import Clavier
-from k10.commun import (DERNIERS_REGLAGES, FIRMWARE_OFFICIEL, FIRMWARE_ONDE, FLASH_AVANT_MAJ, FLASH_ORIGINE,
-                        REGLAGES_ORIGINE, Erreur, attendre)
+from k10.commun import (DERNIERS_REGLAGES, FIRMWARE_MINIMAL, FIRMWARE_OFFICIEL, FIRMWARE_ONDE, FLASH_AVANT_MAJ,
+                        FLASH_ORIGINE, RACINE, REGLAGES_ORIGINE, VIA_MINIMAL, VIA_ONDE, Erreur, attendre)
 from k10.compilation import compiler_firmware
 from k10.flash import copier_flash, en_dfu, flasher, passer_en_dfu, preparer_acces_usb
 from k10.reglages import ecrire_json, lire_json, restaurer_reglages, sauver_reglages
@@ -22,7 +23,8 @@ from k10.via import chercher_clavier
 
 
 def installer(options):
-    if not FIRMWARE_ONDE.exists():
+    firmware, via = (FIRMWARE_MINIMAL, VIA_MINIMAL) if options.minimal else (FIRMWARE_ONDE, VIA_ONDE)
+    if not firmware.exists():
         raise Erreur("Firmware absent, lancez d'abord : ./onde.py compiler")
     reprise = en_dfu() and FLASH_ORIGINE.exists()  # flash précédent interrompu
     reglages = sauver_reglages()
@@ -39,13 +41,14 @@ def installer(options):
     if not mise_a_jour and not REGLAGES_ORIGINE.exists():
         ecrire_json(REGLAGES_ORIGINE, reglages)
     print("\nInstallation de l'Onde...")
-    flasher(FIRMWARE_ONDE)
+    flasher(firmware)
 
     with reconnecter() as clavier:
         if clavier.lire_onde() is None:
             raise Erreur("Le clavier a redémarré sans l'Onde")
         restaurer_reglages(clavier, reglages, activer_onde=not mise_a_jour)
-    print("\nC'est installé. Les réglages se font dans VIA (https://usevia.app) : voir README.md")
+    print(f"\nC'est installé. Les réglages se font dans VIA (https://usevia.app) avec {via.relative_to(RACINE)} : "
+          "voir README.md")
 
 
 def revenir(options):
@@ -85,7 +88,8 @@ def etat(options):
 
 def compiler(options):
     compiler_firmware()
-    print(f"\nPrêt : {FIRMWARE_ONDE}\nPour l'envoyer au clavier : ./onde.py installer")
+    print(f"\nPrêt : {FIRMWARE_ONDE}\n       {FIRMWARE_MINIMAL}\n"
+          "Pour l'envoyer au clavier : ./onde.py installer, avec --minimal pour le second")
 
 
 def confirmer(question, oui):
@@ -115,6 +119,8 @@ def lire_options():
         if fonction in (installer, revenir):
             commande.add_argument("--oui", action="store_true", help="ne pas demander confirmation")
         if fonction is installer:
+            commande.add_argument("--minimal", action="store_true",
+                                  help="installer seulement les quatre ondes, sans les animations de Keychron")
             commande.add_argument("--sans-copie", action="store_true", help="ne pas copier le firmware actuel")
     return parseur.parse_args()
 

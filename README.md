@@ -22,6 +22,12 @@ Sous Linux, clavier branché en câble :
 
 Le script sauvegarde le firmware, les touches et les macros, installe l'Onde, puis remet tout en place. Seule manipulation : interrupteur sur OFF, maintenir Échap, interrupteur sur Cable.
 
+Pour n'avoir que les quatre ondes, sans les animations de Keychron, ajoutez `--minimal` (à chaque mise à jour aussi) :
+
+```
+./onde.py installer --minimal
+```
+
 Pour revenir au firmware d'origine :
 
 ```
@@ -41,7 +47,7 @@ echo 'KERNEL=="hidraw*", ATTRS{idVendor}=="3434", MODE="0660", TAG+="uaccess"' |
 Dans Chrome, sur https://usevia.app :
 
 1. **Settings** : activer « Show Design tab ».
-2. **Design** : cliquer « Confirm », laisser « Use V2 definitions » désactivé, puis « Load » et choisir `via/k10_pro_onde.json`.
+2. **Design** : cliquer « Confirm », laisser « Use V2 definitions » désactivé, puis « Load » et choisir `via/k10_pro_onde.json` (`via/k10_pro_onde_minimal.json` avec `--minimal`).
 3. **Configure** : cliquer « Authorize device » et choisir le K10 Pro.
 4. **Lighting > Backlight** : choisir l'effet « Onde », « Onde heatmap », « Onde inversée » ou « Onde heatmap inversée ».
 
@@ -62,7 +68,7 @@ Le Keychron Launcher n'affiche pas ces animations. Refusez ses mises à jour de 
 
 ## Modifier
 
-Le code est dans `firmware/onde/ripple/`. Les constantes de l'animation sont en haut de `waves.c` (ondes) et de `heat.c` (heatmap). La compilation demande podman et télécharge environ 500 Mo la première fois.
+Le code est dans `firmware/onde/ripple/`. Les constantes de l'animation sont en haut de `waves.c` (ondes) et de `heat.c` (heatmap). La compilation produit les deux firmwares et le fichier VIA minimal, tiré de `via/k10_pro_onde.json`. Elle demande podman et télécharge environ 500 Mo la première fois.
 
 ```
 ./onde.py compiler

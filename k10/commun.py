@@ -6,7 +6,10 @@ RACINE = Path(__file__).resolve().parent.parent
 OUTILS = RACINE / "outils"
 SOURCES_ONDE = RACINE / "firmware/onde"
 FIRMWARE_ONDE = RACINE / "firmware/k10_pro_onde.bin"
+FIRMWARE_MINIMAL = RACINE / "firmware/k10_pro_onde_minimal.bin"
 FIRMWARE_OFFICIEL = RACINE / "firmware/k10_pro_officiel.bin"
+VIA_ONDE = RACINE / "via/k10_pro_onde.json"
+VIA_MINIMAL = RACINE / "via/k10_pro_onde_minimal.json"
 
 SAUVEGARDES = RACINE / "sauvegardes"
 FLASH_ORIGINE = SAUVEGARDES / "origine/flash.bin"

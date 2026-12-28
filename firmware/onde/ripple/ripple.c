@@ -7,12 +7,25 @@
 #include "settings.h"
 #include "waves.h"
 
+#define FIRST_MODE RGB_MATRIX_CUSTOM_RIPPLE
+#define LAST_MODE RGB_MATRIX_CUSTOM_RIPPLE_HEAT_INVERTED
+
 void ripple_init(void) {
     settings_load();
 }
 
 bool ripple_is_effect(uint8_t mode) {
-    return mode >= RGB_MATRIX_CUSTOM_RIPPLE && mode <= RGB_MATRIX_CUSTOM_RIPPLE_HEAT_INVERTED;
+    return mode >= FIRST_MODE && mode <= LAST_MODE;
+}
+
+void ripple_step(bool forward) {
+    uint8_t mode = rgb_matrix_get_mode();
+    if (forward) {
+        mode = mode < LAST_MODE ? mode + 1 : FIRST_MODE;
+    } else {
+        mode = mode > FIRST_MODE ? mode - 1 : LAST_MODE;
+    }
+    rgb_matrix_mode(mode);
 }
 
 // ------------------------------------------------------------------ appuis
