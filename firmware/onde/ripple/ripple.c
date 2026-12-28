@@ -20,12 +20,14 @@ bool ripple_is_effect(uint8_t mode) {
 
 void ripple_step(bool forward) {
     uint8_t mode = rgb_matrix_get_mode();
-    if (forward) {
-        mode = mode < LAST_MODE ? mode + 1 : FIRST_MODE;
+    if (!rgb_matrix_is_enabled() || !ripple_is_effect(mode)) {
+        rgb_matrix_enable(); // d'abord : éteint, QMK ignore les changements d'effet
+        rgb_matrix_mode(forward ? FIRST_MODE : LAST_MODE);
+    } else if (mode == (forward ? LAST_MODE : FIRST_MODE)) {
+        rgb_matrix_disable();
     } else {
-        mode = mode > FIRST_MODE ? mode - 1 : LAST_MODE;
+        rgb_matrix_mode(forward ? mode + 1 : mode - 1);
     }
-    rgb_matrix_mode(mode);
 }
 
 // ------------------------------------------------------------------ appuis

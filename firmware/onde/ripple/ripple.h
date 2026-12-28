@@ -20,5 +20,5 @@ bool ripple_render(effect_params_t *params, bool heat, bool inverted);
 // Vrai pour l'Onde, l'Onde heatmap et leurs versions inversées.
 bool ripple_is_effect(uint8_t mode);
 
-// Passe à l'onde suivante ou précédente, sans les autres effets.
+// Passe à l'effet suivant ou précédent, dans l'ordre : éteint, puis les quatre ondes.
 void ripple_step(bool forward);

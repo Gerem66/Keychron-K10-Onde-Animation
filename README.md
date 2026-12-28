@@ -28,6 +28,8 @@ Pour n'avoir que les quatre ondes, sans les animations de Keychron, ajoutez `--m
 ./onde.py installer --minimal
 ```
 
+La touche d'éclairage passe alors par : éteint, Onde, Onde heatmap, Onde inversée, Onde heatmap inversée.
+
 Pour revenir au firmware d'origine :
 
 ```

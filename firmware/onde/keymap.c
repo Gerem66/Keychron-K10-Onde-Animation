@@ -13,7 +13,8 @@ void matrix_scan_user(void) {
 }
 
 #ifdef ONDE_MINIMAL
-// Les touches qui changent d'animation restent sur les ondes. QMK agit au relâchement.
+// Les touches qui changent d'animation ne proposent que les ondes et « éteint ». Au
+// relâchement, comme QMK.
 bool process_record_user(uint16_t keycode, keyrecord_t *record) {
     if ((keycode != RGB_MOD && keycode != RGB_RMOD) || record->event.pressed) return true;
 
