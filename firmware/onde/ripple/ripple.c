@@ -12,7 +12,7 @@ void ripple_init(void) {
 }
 
 bool ripple_is_effect(uint8_t mode) {
-    return mode == RGB_MATRIX_CUSTOM_RIPPLE || mode == RGB_MATRIX_CUSTOM_RIPPLE_HEAT;
+    return mode >= RGB_MATRIX_CUSTOM_RIPPLE && mode <= RGB_MATRIX_CUSTOM_RIPPLE_HEAT_INVERTED;
 }
 
 // ------------------------------------------------------------------ appuis
@@ -63,10 +63,10 @@ static HSV color_between(uint8_t share) {
 }
 
 // Couleur d'une LED, selon la lumière des ondes et sa part de 2e couleur.
-static HSV led_color(uint8_t light, uint8_t share) {
+static HSV led_color(uint8_t light, uint8_t share, bool inverted) {
     // Inversé : au repos la couleur principale, l'onde y creuse du noir. Plus
     // elle est chaude, plus ce creux se remplit de la 2e couleur.
-    if (ripple_settings.invert) {
+    if (inverted) {
         uint8_t glow = scale_exact(light, share);
         light        = 255 - light + glow;
         share        = light ? glow * 255 / light : 0;
@@ -80,7 +80,7 @@ static HSV led_color(uint8_t light, uint8_t share) {
 // ------------------------------------------------------------------- rendu
 
 // QMK découpe chaque image en plusieurs appels, le premier avec iter == 0.
-bool ripple_render(effect_params_t *params, bool heat) {
+bool ripple_render(effect_params_t *params, bool heat, bool inverted) {
     RGB_MATRIX_USE_LIMITS(led_min, led_max);
     if (params->iter == 0) {
         waves_begin_frame();
@@ -93,7 +93,7 @@ bool ripple_render(effect_params_t *params, bool heat) {
         bool    at_rest;
         uint8_t light = waves_light(i, &at_rest);
         uint8_t share = heat ? heat_update(i, at_rest) : 0;
-        RGB     rgb   = hsv_to_rgb(led_color(light, share));
+        RGB     rgb   = hsv_to_rgb(led_color(light, share, inverted));
         rgb_matrix_set_color(i, rgb.r, rgb.g, rgb.b);
     }
     return rgb_matrix_check_finished_leds(led_max);

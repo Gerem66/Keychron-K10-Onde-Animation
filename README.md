@@ -10,6 +10,8 @@ Deux animations RGB pour le K10 Pro **ANSI RGB**, réglables dans VIA :
 
 ![Rendu 3D du K10 Pro : la zone WASD passe du bleu au rouge à force de frappe](images/onde-heatmap.webp)
 
+Chacune existe aussi en version **inversée** : le clavier est allumé au repos et l'onde l'éteint. Avec la heatmap, elle y laisse peu à peu la 2e couleur.
+
 ## Installer
 
 Sous Linux, clavier branché en câble :
@@ -41,12 +43,11 @@ Dans Chrome, sur https://usevia.app :
 1. **Settings** : activer « Show Design tab ».
 2. **Design** : cliquer « Confirm », laisser « Use V2 definitions » désactivé, puis « Load » et choisir `via/k10_pro_onde.json`.
 3. **Configure** : cliquer « Authorize device » et choisir le K10 Pro.
-4. **Lighting > Backlight** : choisir l'effet « Onde » ou « Onde heatmap ».
+4. **Lighting > Backlight** : choisir l'effet « Onde », « Onde heatmap », « Onde inversée » ou « Onde heatmap inversée ».
 
 | Réglage | Effet |
 |---|---|
 | Amplitude | Portée de l'onde, des touches voisines à tout le clavier |
-| Inverser la luminosité | Clavier allumé au repos, l'onde l'éteint |
 | Maintenir pendant l'appui | Le fondu attend le relâchement de la touche |
 | Durée du fondu | Allonge le retour au repos, jusqu'à 5 s |
 | Creux devant l'onde | Anneau éteint qui détache l'onde quand on tape vite |

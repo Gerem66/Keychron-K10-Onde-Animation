@@ -2,7 +2,7 @@
 
 #include "settings.h"
 
-#define SETTINGS_MAGIC 0xAA
+#define SETTINGS_MAGIC 0xAB
 _Static_assert(sizeof(ripple_settings_t) == EECONFIG_USER_DATA_SIZE, "EECONFIG_USER_DATA_SIZE à ajuster dans config.h");
 
 static const ripple_settings_t defaults = {

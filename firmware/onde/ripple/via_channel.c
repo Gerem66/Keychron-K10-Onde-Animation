@@ -5,8 +5,8 @@
 #include "settings.h"
 #include "via.h"
 
-// Numéro du premier effet (l'Onde) annoncé à VIA et au Keychron Launcher, l'Onde
-// heatmap suit. Les vrais numéros (23 et 24) sont réservés par le Launcher à
+// Numéro du premier effet (l'Onde) annoncé à VIA et au Keychron Launcher, les autres
+// suivent. Les vrais numéros commencent à 23, or le Launcher réserve 23 et 24 à
 // "Per Key RGB" et "Mix RGB" : il masquerait alors les réglages.
 #define VIA_FIRST_EFFECT 32
 #define VIA_EFFECT_SHIFT (VIA_FIRST_EFFECT - RGB_MATRIX_CUSTOM_RIPPLE)
@@ -21,7 +21,7 @@ typedef struct {
 // Réglages par numéro VIA, les mêmes que dans via/k10_pro_onde.json et k10/clavier.py.
 static const field_t fields[] = {
     [1]  = FIELD(amplitude),
-    [2]  = FIELD(invert),
+    // 2 a servi à l'inversion, devenue un effet à part
     [3]  = FIELD(hold),
     [4]  = FIELD(fade),
     [5]  = FIELD(heat_color),

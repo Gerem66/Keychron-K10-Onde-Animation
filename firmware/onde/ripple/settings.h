@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 //
-// Réglages communs aux deux effets. Couleur principale, vitesse et luminosité n'y
+// Réglages communs aux quatre effets. Couleur principale, vitesse et luminosité n'y
 // sont pas : ce sont ceux de QMK.
 #pragma once
 
@@ -19,7 +19,6 @@ typedef struct {
 typedef struct {
     uint8_t   magic;
     uint8_t   amplitude;
-    uint8_t   invert;
     uint8_t   hold; // l'onde dure tant que la touche est enfoncée
     uint8_t   fade; // allongement du fondu
     uint8_t   heat_presses;

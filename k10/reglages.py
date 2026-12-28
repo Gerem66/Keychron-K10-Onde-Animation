@@ -2,7 +2,7 @@
 import json
 import os
 
-from .clavier import EFFET_HEATMAP, EFFET_ONDE, Clavier
+from .clavier import EFFET_ONDE, EFFETS_ONDE, Clavier
 from .commun import DERNIERS_REGLAGES, Erreur, creer_dossier_prive
 from .flash import en_dfu
 from .keymap import adapter_keymap
@@ -88,6 +88,6 @@ def _restaurer_eclairage(clavier, reglages, activer_onde):
             clavier.ecrire_onde(reglages["onde"])
         if activer_onde:
             eclairage["effet"] = EFFET_ONDE
-    elif eclairage["effet"] in (EFFET_ONDE, EFFET_HEATMAP):
+    elif eclairage["effet"] in EFFETS_ONDE:
         eclairage["effet"] = EFFET_DE_REPLI
     clavier.ecrire_eclairage(eclairage)

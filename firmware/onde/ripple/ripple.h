@@ -12,7 +12,10 @@
 
 void ripple_init(void);
 void ripple_scan(void);
-bool ripple_render(effect_params_t *params, bool heat);
 
-// Vrai pour l'Onde et l'Onde heatmap.
+// `heat` : la couleur tire vers la 2e là où les ondes passent souvent.
+// `inverted` : clavier allumé au repos, l'onde l'éteint.
+bool ripple_render(effect_params_t *params, bool heat, bool inverted);
+
+// Vrai pour l'Onde, l'Onde heatmap et leurs versions inversées.
 bool ripple_is_effect(uint8_t mode);

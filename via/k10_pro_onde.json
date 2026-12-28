@@ -133,6 +133,14 @@
                 [
                   "Onde heatmap",
                   33
+                ],
+                [
+                  "Onde invers\u00e9e",
+                  34
+                ],
+                [
+                  "Onde heatmap invers\u00e9e",
+                  35
                 ]
               ]
             },
@@ -151,7 +159,7 @@
               ]
             },
             {
-              "showIf": "{id_qmk_rgb_matrix_effect} == 32 || {id_qmk_rgb_matrix_effect} == 33",
+              "showIf": "{id_qmk_rgb_matrix_effect} > 31",
               "label": "Amplitude (touches voisines \u2013 tout le clavier)",
               "type": "range",
               "options": [
@@ -165,17 +173,7 @@
               ]
             },
             {
-              "showIf": "{id_qmk_rgb_matrix_effect} == 32 || {id_qmk_rgb_matrix_effect} == 33",
-              "label": "Inverser la luminosit\u00e9",
-              "type": "toggle",
-              "content": [
-                "id_ripple_invert",
-                0,
-                2
-              ]
-            },
-            {
-              "showIf": "{id_qmk_rgb_matrix_effect} == 32 || {id_qmk_rgb_matrix_effect} == 33",
+              "showIf": "{id_qmk_rgb_matrix_effect} > 31",
               "label": "Maintenir pendant l'appui",
               "type": "toggle",
               "content": [
@@ -185,7 +183,7 @@
               ]
             },
             {
-              "showIf": "{id_qmk_rgb_matrix_effect} == 32 || {id_qmk_rgb_matrix_effect} == 33",
+              "showIf": "{id_qmk_rgb_matrix_effect} > 31",
               "label": "Dur\u00e9e du fondu (+0 s \u2013 +5 s)",
               "type": "range",
               "options": [
@@ -199,7 +197,7 @@
               ]
             },
             {
-              "showIf": "{id_qmk_rgb_matrix_effect} == 32 || {id_qmk_rgb_matrix_effect} == 33",
+              "showIf": "{id_qmk_rgb_matrix_effect} > 31",
               "label": "Creux devant l'onde (0 \u2013 8 touches)",
               "type": "range",
               "options": [
@@ -223,7 +221,7 @@
               ]
             },
             {
-              "showIf": "{id_qmk_rgb_matrix_effect} == 33",
+              "showIf": "{id_qmk_rgb_matrix_effect} == 33 || {id_qmk_rgb_matrix_effect} == 35",
               "label": "Couleur 2",
               "type": "color",
               "content": [
@@ -233,7 +231,7 @@
               ]
             },
             {
-              "showIf": "{id_qmk_rgb_matrix_effect} == 33",
+              "showIf": "{id_qmk_rgb_matrix_effect} == 33 || {id_qmk_rgb_matrix_effect} == 35",
               "label": "Appuis avant couleur 2 (2 \u2013 30)",
               "type": "range",
               "options": [
@@ -247,7 +245,7 @@
               ]
             },
             {
-              "showIf": "{id_qmk_rgb_matrix_effect} == 33",
+              "showIf": "{id_qmk_rgb_matrix_effect} == 33 || {id_qmk_rgb_matrix_effect} == 35",
               "label": "Diffusion de la couleur 2 (touche press\u00e9e \u2013 toute l'onde)",
               "type": "range",
               "options": [
@@ -261,7 +259,7 @@
               ]
             },
             {
-              "showIf": "{id_qmk_rgb_matrix_effect} == 33",
+              "showIf": "{id_qmk_rgb_matrix_effect} == 33 || {id_qmk_rgb_matrix_effect} == 35",
               "label": "Temps avant retour \u00e0 la couleur 1 (0,1 s \u2013 10 min)",
               "type": "range",
               "options": [

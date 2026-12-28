@@ -10,11 +10,12 @@ LUMINOSITE, EFFET, VITESSE, COULEUR = 1, 2, 3, 4
 # Les 4 crans de vitesse du protocole sans canaux ; valeurs réelles de quantum/via.c.
 CRANS_VITESSE = (15, 63, 127, 189)
 
-EFFET_ONDE, EFFET_HEATMAP = 32, 33
+# Onde, Onde heatmap, puis leurs versions inversées.
+EFFETS_ONDE = range(32, 36)
+EFFET_ONDE = EFFETS_ONDE[0]
 # Numéro VIA et nombre d'octets de chaque réglage ("delai" : durée du fondu).
 REGLAGES_ONDE = {
     "amplitude": (1, 1),
-    "inverser": (2, 1),
     "maintenir": (3, 1),
     "delai": (4, 1),
     "couleur_2": (5, 2),
